@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARUN'S CONSTITUTION ACADEMY</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1120;
+ color:#f1f5f9;
+}
+header{
+ background:#111c32;
+ padding:20px 15px;
+ text-align:center;
+ border-bottom:2px solid #e5a323;
+}
+header h1{color:#fbbf24;font-size:23px;margin:5px}
+header p{color:#cbd5e1;font-size:13px}
+nav{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ background:#17243a;gap:8px;padding:12px;
+}
+button{
+ background:#243650;color:white;border:1px solid #475569;
+ padding:11px 15px;border-radius:8px;
+ cursor:pointer;font-size:14px;
+}
+button:hover,.active{background:#d99119;color:#111}
+main{max-width:900px;margin:auto;padding:18px}
+.section{display:none}
+.section.show{display:block}
+.card{
+ background:#17243a;padding:18px;
+ border-radius:12px;margin:15px 0;
+ border:1px solid #334155;
+}
+.card h3{color:#fbbf24}
+h2{color:#fbbf24}
+input{
+ width:100%;padding:13px;border-radius:8px;
+ border:1px solid #64748b;background:#0b1120;
+ color:white;font-size:16px;margin:10px 0;
+}
+.option{
+ display:block;width:100%;text-align:left;
+ margin:9px 0;background:#263750;
+}
+.correct{background:#166534!important}
+.wrong{background:#991b1b!important}
+#result{font-size:18px;color:#fbbf24;margin:15px 0}
+footer{
+ text-align:center;padding:20px;color:#94a3b8;
+ border-top:1px solid #334155;margin-top:30px;
+}
+.small{color:#94a3b8;font-size:13px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ARUN'S CONSTITUTION ACADEMY</h1>
+<p>Indian Constitution | SSC CGL | Telangana SI</p>
+<p>తెలుగులో భారత రాజ్యాంగ అభ్యసన వేదిక</p>
+</header>
+
+<nav>
+<button onclick="showSection('home',this)" class="active">Home</button>
+<button onclick="showSection('articles',this)">Articles</button>
+<button onclick="showSection('study',this)">Study Material</button>
+<button onclick="showSection('quiz',this)">Practice MCQs</button>
+<button onclick="showSection('about',this)">About</button>
+</nav>
+
+<main>
+
+<div id="home" class="section show">
+<h2>స్వాగతం విద్యార్థి!</h2>
+<div class="card">
+<h3>మన లక్ష్యం</h3>
+భారత రాజ్యాంగాన్ని తెలుగులో సులభంగా నేర్చుకొని
+SSC CGL మరియు Telangana SI పరీక్షల్లో మంచి
+మార్కులు సాధించడం.
+</div>
+
+<div class="card">
+<h3>మన Learning Modules</h3>
+<p>📘 భారత రాజ్యాంగ చరిత్ర</p>
+<p>📘 రాజ్యాంగ పరిచయం</p>
+<p>📘 ప్రాథమిక హక్కులు</p>
+<p>📘 ఆదేశిక సూత్రాలు</p>
+<p>📘 రాష్ట్రపతి మరియు ప్రధానమంత్రి</p>
+<p>📘 పార్లమెంట్</p>
+<p>📘 అత్యవసర పరిస్థితులు</p>
+<p>📘 రాజ్యాంగ సవరణలు</p>
+</div>
+
+<div class="card">
+<h3>Examination Preparation</h3>
+<p>SSC CGL Tier-I & Tier-II</p>
+<p>Telangana SI & Police Exams</p>
+<p>Topic-wise MCQs and Mock Tests</p>
+</div>
+</div>
+
+<div id="articles" class="section">
+<h2>భారత రాజ్యాంగ అధికరణాలు</h2>
+<input id="search" placeholder="Article నంబర్ లేదా పేరు వెతకండి..."
+oninput="searchArticles()">
+<div id="articleList"></div>
+</div>
+
+<div id="study" class="section">
+<h2>Study Material</h2>
+<div class="card">
+<h3>1. రాజ్యాంగ ప్రవేశిక (Preamble)</h3>
+భారత రాజ్యాంగ ప్రవేశిక రాజ్యాంగంలోని ఆశయాలు,
+లక్ష్యాలు మరియు మౌలిక తత్వాన్ని తెలియజేస్తుంది.
+</div>
+<div class="card">
+<h3>2. ప్రాథమిక హక్కులు</h3>
+రాజ్యాంగంలోని Part III, Articles 12–35
+ప్రాథమిక హక్కులకు సంబంధించినవి.
+</div>
+<div class="card">
+<h3>3. ఆదేశిక సూత్రాలు</h3>
+Part IV, Articles 36–51
+రాష్ట్ర విధానాలకు మార్గదర్శక సూత్రాలు.
+</div>
+<div class="card">
+<h3>4. ప్రాథమిక విధులు</h3>
+Article 51A ప్రకారం పౌరుల ప్రాథమిక విధులు.
+</div>
+<p class="small">గమనిక: ఇవి ప్రారంభ అధ్యయన నోట్స్. పూర్తి అధ్యాయాల వివరణలు తదుపరి వెర్షన్లలో జోడించాలి.</p>
+</div>
+
+<div id="quiz" class="section">
+<h2>Practice MCQs</h2>
+<div class="card">
+<p id="question"></p>
+<div id="options"></div>
+<p id="result"></p>
+<button onclick="nextQuestion()">Next Question ➜</button>
+<p id="score"></p>
+</div>
+</div>
+
+<div id="about" class="section">
+<h2>About Academy</h2>
+<div class="card">
+<h3>ARUN'S CONSTITUTION ACADEMY</h3>
+<p>తెలుగు మీడియం పోటీ పరీక్షల అభ్యర్థుల కోసం
+రూపొందించిన ఆన్‌లైన్ అభ్యాస వేదిక.</p>
+<p>Our Focus:</p>
+<ul>
+<li>Indian Constitution</li>
+<li>Concept Based Learning</li>
+<li>Previous Year Questions</li>
+<li>Daily Practice</li>
+<li>Mock Tests</li>
+</ul>
+</div>
+</div>
+
+</main>
+
+<footer>
+ARUN'S CONSTITUTION ACADEMY<br>
+Learn | Practice | Achieve
+</footer>
+
+<script>
+function showSection(id,btn){
+ document.querySelectorAll('.section').forEach(s=>s.classList.remove('show'));
+ document.getElementById(id).classList.add('show');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ btn.classList.add('active');
+}
+
+const articles=[
+{n:1,t:"భారతదేశం మరియు దాని భూభాగం",p:"Part I",d:"భారతదేశం, రాష్ట్రాల పేర్లు, భూభాగం మరియు కొత్త రాష్ట్రాల ఏర్పాటు."},
+{n:3,t:"కొత్త రాష్ట్రాల ఏర్పాటు",p:"Part I",d:"కొత్త రాష్ట్రాల ఏర్పాటు, సరిహద్దులు లేదా పేర్ల మార్పు."},
+{n:14,t:"చట్టం ముందు సమానత్వం",p:"Part III",d:"రాజ్యం ఏ వ్యక్తికైనా చట్టం ముందు సమానత్వాన్ని మరియు చట్టాల సమాన రక్షణను నిరాకరించరాదు."},
+{n:19,t:"స్వేచ్ఛా హక్కులు",p:"Part III",d:"పౌరులకు ఆరు రకాల స్వేచ్ఛలకు హామీ ఇస్తుంది; రాజ్యాంగబద్ధమైన సహేతుక పరిమితులు వర్తిస్తాయి."},
+{n:21,t:"జీవించే హక్కు",p:"Part III",d:"చట్టం ద్వారా ఏర్పాటు చేసిన విధానాన్ని అనుసరించకుండా ఏ వ్యక్తి జీవించే హక్కు మరియు వ్యక్తిగత స్వేచ్ఛను హరించరాదు."},
+{n:21A,t:"విద్యా హక్కు",p:"Part III",d:"6 నుండి 14 సంవత్సరాల పిల్లలకు ఉచిత మరియు నిర్బంధ విద్య."},
+{n:32,t:"రాజ్యాంగ పరిహార హక్కు",p:"Part III",d:"ప్రాథమిక హక్కుల అమలుకు సుప్రీంకోర్టును ఆశ్రయించే హక్కు."},
+{n:40,t:"గ్రామ పంచాయతీలు",p:"Part IV",d:"గ్రామ పంచాయతీలను ఏర్పాటు చేసి స్వపరిపాలన యూనిట్లుగా పనిచేసేలా రాష్ట్రం చర్యలు తీసుకోవాలి."},
+{n:44,t:"ఉమ్మడి పౌర స్మృతి",p:"Part IV",d:"భారతదేశమంతటా పౌరులందరికీ ఉమ్మడి పౌర స్మృతిని సాధించడానికి రాష్ట్రం ప్రయత్నించాలి."},
+{n:51A,t:"ప్రాథమిక విధులు",p:"Part IVA",d:"భారత పౌరుల ప్రాథమిక విధులను పేర్కొంటుంది."},
+{n:52,t:"భారత రాష్ట్రపతి",p:"Part V",d:"భారతదేశానికి ఒక రాష్ట్రపతి ఉంటారు."},
+{n:72,t:"రాష్ట్రపతి క్షమాభిక్షాధికారం",p:"Part V",d:"కొన్ని సందర్భాల్లో శిక్షలను క్షమించడం, తగ్గించడం లేదా మార్చడం వంటి అధికారాలు."},
+{n:110,t:"ద్రవ్య బిల్లు",p:"Part V",d:"ద్రవ్య బిల్లుకు సంబంధించిన నిర్వచనం."},
+{n:123,t:"రాష్ట్రపతి ఆర్డినెన్స్",p:"Part V",d:"పార్లమెంట్ ఉభయ సభలు సమావేశంలో లేనప్పుడు నిర్దిష్ట పరిస్థితుల్లో ఆర్డినెన్స్ జారీ చేసే అధికారం."},
+{n:148,t:"CAG",p:"Part V",d:"కంప్ట్రోలర్ అండ్ ఆడిటర్ జనరల్ ఆఫ్ ఇండియా."},
+{n:280,t:"ఆర్థిక సంఘం",p:"Part XII",d:"రాష్ట్రపతి ఆర్థిక సంఘాన్ని ఏర్పాటు చేస్తారు."},
+{n:324,t:"ఎన్నికల సంఘం",p:"Part XV",d:"ఎన్నికల నిర్వహణ, పర్యవేక్షణ మరియు నియంత్రణ."},
+{n:352,t:"జాతీయ అత్యవసర పరిస్థితి",p:"Part XVIII",d:"యుద్ధం, బాహ్య దురాక్రమణ లేదా సాయుధ తిరుగుబాటు ఆధారంగా జాతీయ అత్యవసర పరిస్థితి."},
+{n:356,t:"రాష్ట్రపతి పాలన",p:"Part XVIII",d:"రాష్ట్రంలో రాజ్యాంగ యంత్రాంగం విఫలమైనప్పుడు వర్తించే నిబంధన."},
+{n:360,t:"ఆర్థిక అత్యవసర పరిస్థితి",p:"Part XVIII",d:"భారతదేశం లేదా దాని భూభాగంలోని ఏదైనా భాగం ఆర్థిక స్థిరత్వం లేదా పరపతికి ముప్పు ఏర్పడినప్పుడు."},
+{n:368,t:"రాజ్యాంగ సవరణ",p:"Part XX",d:"రాజ్యాంగ సవరణ ప్రక్రియ."}
+];
+
+function displayArticles(data){
+ const list=document.getElementById('articleList');
+ list.innerHTML='';
+ data.forEach(a=>{
+ let div=document.createElement('div');
+ div.className='card';
+ let h=document.createElement('h3');
+ h.textContent='Article '+a.n+' - '+a.t;
+ let p=document.createElement('p');
+ p.textContent=a.d;
+ let small=document.createElement('p');
+ small.className='small';
+ small.textContent=a.p;
+ div.append(h,p,small);
+ list.appendChild(div);
+ });
+}
+function searchArticles(){
+ let q=document.getElementById('search').value.toLowerCase();
+ displayArticles(articles.filter(a=>
+ String(a.n).toLowerCase().includes(q)||
+ a.t.toLowerCase().includes(q)||
+ a.d.toLowerCase().includes(q)
+ ));
+}
+displayArticles(articles);
+
+const questions=[
+{
+q:"భారత రాజ్యాంగంలోని ప్రాథమిక హక్కులు ఏ భాగంలో ఉన్నాయి?",
+o:["Part II","Part III","Part IV","Part V"],
+a:1,
+e:"Part III (Articles 12–35) ప్రాథమిక హక్కులకు సంబంధించినది."
+},
+{
+q:"రాజ్యాంగ పరిహార హక్కు ఏ అధికరణంలో ఉంది?",
+o:["Article 14","Article 19","Article 32","Article 44"],
+a:2,
+e:"Article 32 ప్రకారం ప్రాథమిక హక్కుల అమలుకు సుప్రీంకోర్టును ఆశ్రయించవచ్చు."
+},
+{
+q:"భారతదేశంలో రాష్ట్రపతి పదవిని ఏ అధికరణం పేర్కొంటుంది?",
+o:["Article 52","Article 72","Article 110","Article 123"],
+a:0,
+e:"Article 52 ప్రకారం భారతదేశానికి ఒక రాష్ట్రపతి ఉంటారు."
+},
+{
+q:"రాజ్యాంగ సవరణకు సంబంధించిన అధికరణం ఏది?",
+o:["Article 324","Article 356","Article 360","Article 368"],
+a:3,
+e:"Article 368 రాజ్యాంగ సవరణ ప్రక్రియకు సంబంధించినది."
+},
+{
+q:"ప్రాథమిక విధులు ఏ అధికరణంలో ఉన్నాయి?",
+o:["Article 40","Article 44","Article 51A","Article 32"],
+a:2,
+e:"Article 51A ప్రాథమిక విధులను పేర్కొంటుంది."
+}
+];
+
+let current=0,score=0,answered=false;
+
+function loadQuestion(){
+ answered=false;
+ let q=questions[current];
+ document.getElementById('question').textContent=
+ "Question "+(current+1)+"/"+questions.length+": "+q.q;
+ document.getElementById('result').textContent='';
+ document.getElementById('options').innerHTML='';
+ q.o.forEach((op,i)=>{
+ let b=document.createElement('button');
+ b.className='option';
+ b.textContent=String.fromCharCode(65+i)+". "+op;
+ b.onclick=()=>checkAnswer(i,b);
+ document.getElementById('options').appendChild(b);
+ });
+ document.getElementById('score').textContent="Score: "+score;
+}
+
+function checkAnswer(i,btn){
+ if(answered)return;
+ answered=true;
+ let q=questions[current];
+ let buttons=document.querySelectorAll('.option');
+ buttons[q.a].classList.add('correct');
+ if(i===q.a){
+ score++;
+ document.getElementById('result').textContent="సరైన సమాధానం! ✓ "+q.e;
+ }else{
+ btn.classList.add('wrong');
+ document.getElementById('result').textContent="తప్పు సమాధానం. "+q.e;
+ }
+ document.getElementById('score').textContent="Score: "+score;
+}
+
+function nextQuestion(){
+ if(current<questions.length-1){
+ current++;
+ loadQuestion();
+ }else{
+ document.getElementById('question').textContent=
+ "Practice పూర్తయింది!";
+ document.getElementById('options').innerHTML='';
+ document.getElementById('result').textContent=
+ "మీ స్కోర్: "+score+" / "+questions.length;
+ document.getElementById('score').textContent=
+ "మళ్ళీ పరీక్ష రాయడానికి Refresh చేయండి.";
+ }
+}
+loadQuestion();
+</script>
+</body>
+</html>
