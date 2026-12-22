@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#102b50">
+<title>ARUN'S CONSTITUTION ACADEMY</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f5fa;
+ color:#17243b;
+ line-height:1.6
+}
+
+header{
+ background:linear-gradient(135deg,#102b50,#1761a0);
+ color:white;
+ padding:22px 12px;
+ text-align:center
+}
+
+header h1{font-size:23px;margin:5px}
+header p{margin:5px}
+
+nav{
+ display:flex;
+ gap:7px;
+ overflow-x:auto;
+ background:white;
+ padding:10px;
+ position:sticky;
+ top:0;
+ z-index:10;
+ box-shadow:0 2px 6px #0001
+}
+
+button{
+ background:#174b85;
+ color:white;
+ border:0;
+ border-radius:7px;
+ padding:11px 14px;
+ cursor:pointer;
+ font-size:14px
+}
+
+button:disabled{opacity:.5;cursor:not-allowed}
+nav button{white-space:nowrap}
+
+.container{
+ max-width:1000px;
+ margin:auto;
+ padding:15px
+}
+
+.panel,.card{
+ background:white;
+ border-radius:12px;
+ padding:16px;
+ margin:12px 0;
+ box-shadow:0 2px 8px #0001
+}
+
+h2{color:#174b85}
+h3{color:#174b85}
+
+input,select{
+ width:100%;
+ padding:13px;
+ border:1px solid #ccd2df;
+ border-radius:8px;
+ margin:8px 0;
+ font-size:16px
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(135px,1fr));
+ gap:10px
+}
+
+.stat{
+ background:#eaf1fc;
+ padding:15px;
+ border-radius:10px;
+ text-align:center
+}
+
+.stat strong{
+ display:block;
+ font-size:24px;
+ color:#174b85
+}
+
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ background:#f0f3f8;
+ color:#17243b;
+ margin:9px 0;
+ padding:13px;
+ border:2px solid transparent
+}
+
+.option.correct{
+ background:#d5f5df;
+ border-color:#22964b
+}
+
+.option.wrong{
+ background:#ffe0e0;
+ border-color:#d33
+}
+
+.small{font-size:13px;color:#68758a}
+.hidden{display:none!important}
+
+.answer-box{
+ background:#edf7ef;
+ padding:12px;
+ border-radius:8px;
+ margin-top:12px
+}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#667
+}
+
+.empty{
+ text-align:center;
+ padding:25px;
+ color:#68758a
+}
+
+.secondary{background:#64748b}
+.danger{background:#b42318}
+
+@media(max-width:500px){
+ header h1{font-size:19px}
+ .container{padding:9px}
+ .panel,.card{padding:13px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>ARUN'S CONSTITUTION ACADEMY</h1>
+<p>భారత రాజ్యాంగం | SSC CGL | Telangana SI</p>
+<p>Learn Indian Constitution in Telugu</p>
+</header>
+
+<nav>
+<button onclick="page('home')">Home</button>
+<button onclick="page('articles')">Articles</button>
+<button onclick="page('parts')">Parts</button>
+<button onclick="page('quiz')">Practice MCQs</button>
+<button onclick="page('bookmarks')">Bookmarks</button>
+<button onclick="page('progress')">My Progress</button>
+</nav>
+
+<main class="container">
+
+<section id="home">
+
+<div class="panel">
+<h2>స్వాగతం విద్యార్థి!</h2>
+<p>భారత రాజ్యాంగాన్ని తెలుగులో నేర్చుకోండి.</p>
+
+<input id="homeSearch"
+placeholder="Article నంబర్ వెతకండి ఉదా: 14"
+onkeydown="if(event.key==='Enter')homeFind()">
+
+<button onclick="homeFind()">Search Article</button>
+<button onclick="page('articles')">Explore Constitution</button>
+</div>
+
+<div class="grid">
+<div class="stat"><strong>395</strong>ప్రధాన Article సంఖ్య</div>
+<div class="stat"><strong>25</strong>ప్రస్తుత Parts</div>
+<div class="stat"><strong>12</strong>Schedules</div>
+<div class="stat"><strong id="scoreHome">0</strong>సరైన సమాధానాలు</div>
+</div>
+
+<div class="panel">
+<h2>ప్రధాన అధ్యాయాలు</h2>
+<div id="homeParts"></div>
+</div>
+
+</section>
+
+<section id="articles" class="hidden">
+
+<h2>Indian Constitution Articles</h2>
+
+<input id="search"
+placeholder="Article నంబర్ లేదా అంశం వెతకండి"
+oninput="renderArticles()">
+
+<div id="articleList"></div>
+
+</section>
+
+<section id="parts" class="hidden">
+<h2>Constitution Parts</h2>
+<div id="partList"></div>
+</section>
+
+<section id="detail" class="hidden">
+
+<button onclick="page('articles')">← వెనక్కి</button>
+
+<div class="panel">
+<h2 id="articleTitle"></h2>
+<p id="articlePart" class="small"></p>
+
+<h3>తెలుగు వివరణ</h3>
+<p id="articleExplanation"></p>
+
+<h3>పరీక్షకు ముఖ్యాంశాలు</h3>
+<ul id="articlePoints"></ul>
+
+<button id="saveButton" onclick="toggleBookmark()">
+☆ Bookmark
+</button>
+</div>
+
+</section>
+
+<section id="quiz" class="hidden">
+
+<h2>Practice MCQs</h2>
+
+<div class="panel">
+
+<p>పరీక్ష స్థాయి: SSC CGL / Telangana SI</p>
+<p id="quizNumber"></p>
+
+<h3 id="question"></h3>
+
+<div id="options"></div>
+<div id="feedback"></div>
+
+<button id="nextButton"
+onclick="nextQuestion()" disabled>
+Next Question
+</button>
+
+</div>
+</section>
+
+<section id="bookmarks" class="hidden">
+<h2>Saved Articles</h2>
+<div id="bookmarkList"></div>
+</section>
+
+<section id="progress" class="hidden">
+
+<h2>My Progress</h2>
+
+<div class="grid">
+
+<div class="stat">
+<strong id="totalAttempted">0</strong>Attempted
+</div>
+
+<div class="stat">
+<strong id="totalCorrect">0</strong>Correct
+</div>
+
+<div class="stat">
+<strong id="accuracy">0%</strong>Accuracy
+</div>
+
+</div>
+
+<div class="panel">
+<h3>మీ అభ్యాసం</h3>
+<p id="progressText">ఇంకా పరీక్షలు రాయలేదు.</p>
+<button class="danger" onclick="resetProgress()">
+Reset Progress
+</button>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+© ARUN'S CONSTITUTION ACADEMY
+</footer>
+
+<script>
+
+/* CONSTITUTION PARTS */
+
+const parts=[
+["Part I","Union and its Territory","1–4"],
+["Part II","Citizenship","5–11"],
+["Part III","Fundamental Rights","12–35"],
+["Part IV","Directive Principles","36–51"],
+["Part IVA","Fundamental Duties","51A"],
+["Part V","The Union","52–151"],
+["Part VI","The States","152–237"],
+["Part VII","Repealed","238"],
+["Part VIII","Union Territories","239–242"],
+["Part IX","Panchayats","243–243O"],
+["Part IXA","Municipalities","243P–243ZG"],
+["Part IXB","Co-operative Societies","243ZH–243ZT"],
+["Part X","Scheduled and Tribal Areas","244–244A"],
+["Part XI","Union-State Relations","245–263"],
+["Part XII","Finance and Property","264–300A"],
+["Part XIII","Trade and Commerce","301–307"],
+["Part XIV","Services","308–323"],
+["Part XIVA","Tribunals","323A–323B"],
+["Part XV","Elections","324–329A"],
+["Part XVI","Special Provisions","330–342A"],
+["Part XVII","Official Language","343–351"],
+["Part XVIII","Emergency Provisions","352–360"],
+["Part XIX","Miscellaneous","361–367"],
+["Part XX","Amendment","368"],
+["Part XXI","Temporary and Special Provisions","369–392"],
+["Part XXII","Short Title and Commencement","393–395"]
+];
+
+/* ARTICLE DATABASE */
+
+const known={
+
+"1":{
+title:"Union of States",
+explanation:"భారతదేశం రాష్ట్రాల సమాఖ్యగా ఉంటుంది. భారత భూభాగంలో రాష్ట్రాలు, కేంద్రపాలిత ప్రాంతాలు మరియు భవిష్యత్తులో పొందుపరిచే భూభాగాలు ఉంటాయి.",
+points:["India, that is Bharat, shall be a Union of States.","భారతదేశ భూభాగాన్ని నిర్వచిస్తుంది."]
+},
+
+"2":{
+title:"Admission or Establishment of New States",
+explanation:"కొత్త రాష్ట్రాలను భారత సమాఖ్యలో చేర్చడానికి లేదా కొత్త రాష్ట్రాలను స్థాపించడానికి పార్లమెంటుకు అధికారం ఉంటుంది.",
+points:["పార్లమెంటు అధికారం.","కొత్త రాష్ట్రాల ప్రవేశం లేదా స్థాపన."]
+},
+
+"3":{
+title:"Formation of New States",
+explanation:"కొత్త రాష్ట్రాల ఏర్పాటు, రాష్ట్రాల విస్తీర్ణం, సరిహద్దులు లేదా పేర్ల మార్పుకు సంబంధించిన చట్టాలను పార్లమెంటు చేయవచ్చు.",
+points:["రాష్ట్రాల ఏర్పాటు.","సరిహద్దుల మార్పు.","రాష్ట్రాల పేర్ల మార్పు."]
+},
+
+"12":{
+title:"Definition of State",
+explanation:"ప్రాథమిక హక్కుల సందర్భంలో State అనే పదానికి అర్థాన్ని వివరిస్తుంది.",
+points:["ప్రభుత్వం.","పార్లమెంటు.","రాష్ట్ర శాసనసభలు.","స్థానిక అధికార సంస్థలు."]
+},
+
+"13":{
+title:"Laws Inconsistent with Fundamental Rights",
+explanation:"ప్రాథమిక హక్కులకు విరుద్ధంగా ఉన్న చట్టాలు ఆ విరుద్ధత ఉన్న మేరకు చెల్లవు.",
+points:["Judicial Review కు ముఖ్యమైన ఆధారం.","ప్రాథమిక హక్కుల రక్షణ."]
+},
+
+"14":{
+title:"Equality Before Law",
+explanation:"చట్టం ముందు సమానత్వం మరియు చట్టాల సమాన రక్షణను ప్రతి వ్యక్తికి హామీ ఇస్తుంది.",
+points:["Equality before Law.","Equal Protection of Laws.","ఈ హక్కు ప్రతి వ్యక్తికి వర్తిస్తుంది."]
+},
+
+"15":{
+title:"Prohibition of Discrimination",
+explanation:"మతం, జాతి, కులం, లింగం లేదా జన్మస్థలం ఆధారంగా పౌరులపై వివక్షను నిషేధిస్తుంది.",
+points:["Article 15(1): వివక్ష నిషేధం.","Article 15(3): మహిళలు, పిల్లలకు ప్రత్యేక నిబంధనలు.","Article 15(4): వెనుకబడిన వర్గాలకు ప్రత్యేక నిబంధనలు."]
+},
+
+"16":{
+title:"Equality of Opportunity",
+explanation:"ప్రభుత్వ ఉద్యోగాలలో పౌరులందరికీ సమాన అవకాశాలను కల్పిస్తుంది.",
+points:["ప్రభుత్వ ఉద్యోగాల్లో సమాన అవకాశం.","రిజర్వేషన్లకు సంబంధించిన ప్రత్యేక నిబంధనలు."]
+},
+
+"17":{
+title:"Abolition of Untouchability",
+explanation:"అంటరానితనాన్ని రద్దు చేస్తుంది. దాని ఆచరణను చట్టం ప్రకారం శిక్షార్హంగా చేస్తుంది.",
+points:["అంటరానితనం నిషేధం.","అన్ని రూపాల్లో ఆచరణ నిషేధం."]
+},
+
+"18":{
+title:"Abolition of Titles",
+explanation:"సైనిక మరియు విద్యాపరమైన గౌరవాలను మినహాయించి బిరుదులను రద్దు చేస్తుంది.",
+points:["Titles రద్దు.","Military and Academic distinctions మినహాయింపు."]
+},
+
+"19":{
+title:"Protection of Certain Freedoms",
+explanation:"భారత పౌరులకు ఆరు రకాల స్వేచ్ఛలను కల్పిస్తుంది.",
+points:["వాక్ స్వాతంత్ర్యం.","శాంతియుత సమావేశం.","సంఘాల ఏర్పాటు.","స్వేచ్ఛగా సంచరించడం.","నివసించడం.","వృత్తి లేదా వ్యాపారం."]
+},
+
+"20":{
+title:"Protection in Respect of Conviction",
+explanation:"నేరాలకు సంబంధించి శిక్ష విధించే విషయంలో వ్యక్తులకు మూడు ముఖ్యమైన రక్షణలను కల్పిస్తుంది.",
+points:["Ex-post facto law నుంచి రక్షణ.","Double Jeopardy నిషేధం.","Self-incrimination నుంచి రక్షణ."]
+},
+
+"21":{
+title:"Protection of Life and Personal Liberty",
+explanation:"చట్టం ద్వారా స్థాపించబడిన విధానం ప్రకారం తప్ప ఏ వ్యక్తి జీవితం లేదా వ్యక్తిగత స్వేచ్ఛను హరించరాదు.",
+points:["Right to Life.","Personal Liberty.","ఈ హక్కు ప్రతి వ్యక్తికి వర్తిస్తుంది."]
+},
+
+"21A":{
+title:"Right to Education",
+explanation:"6 నుండి 14 సంవత్సరాల వయస్సు గల పిల్లలకు ఉచిత మరియు నిర్బంధ విద్యను అందించడానికి రాష్ట్రం చర్యలు తీసుకోవాలి.",
+points:["86వ రాజ్యాంగ సవరణ చట్టం, 2002.","6–14 సంవత్సరాల పిల్లలు."]
+},
+
+"22":{
+title:"Protection Against Arrest and Detention",
+explanation:"అరెస్టు మరియు నిర్బంధానికి సంబంధించి కొన్ని రాజ్యాంగ రక్షణలను కల్పిస్తుంది.",
+points:["అరెస్టు కారణాలు తెలియజేయాలి.","న్యాయవాదిని సంప్రదించే హక్కు.","24 గంటల్లో మేజిస్ట్రేట్ ముందు హాజరు."]
+},
+
+"23":{
+title:"Prohibition of Human Trafficking and Forced Labour",
+explanation:"మానవ అక్రమ రవాణా మరియు బలవంతపు శ్రమను నిషేధిస్తుంది.",
+points:["Human Trafficking నిషేధం.","Forced Labour నిషేధం."]
+},
+
+"24":{
+title:"Prohibition of Child Labour",
+explanation:"14 సంవత్సరాల లోపు పిల్లలను ఫ్యాక్టరీలు, గనులు మరియు ఇతర ప్రమాదకరమైన ఉద్యోగాల్లో నియమించడాన్ని నిషేధిస్తుంది.",
+points:["14 సంవత్సరాల లోపు పిల్లలు.","Factories and Mines."]
+},
+
+"25":{
+title:"Freedom of Religion",
+explanation:"మనస్సాక్షి స్వేచ్ఛ మరియు మతాన్ని ప్రకటించడం, ఆచరించడం, ప్రచారం చేయడం వంటి హక్కులను కల్పిస్తుంది.",
+points:["Freedom of Conscience.","Profess, Practise and Propagate."]
+},
+
+"26":{
+title:"Freedom to Manage Religious Affairs",
+explanation:"మతపరమైన సంస్థలకు తమ మత వ్యవహారాలను నిర్వహించుకునే స్వేచ్ఛను కల్పిస్తుంది.",
+points:["మత వ్యవహారాల నిర్వహణ."]
+},
+
+"27":{
+title:"Freedom from Taxation for Promotion of Religion",
+explanation:"ఒక నిర్దిష్ట మతాన్ని ప్రోత్సహించడానికి ప్రత్యేకంగా కేటాయించిన పన్ను చెల్లించమని వ్యక్తిని బలవంతం చేయరాదు.",
+points:["మత ప్రోత్సాహం కోసం ప్రత్యేక పన్ను విధింపుపై నిషేధం."]
+},
+
+"28":{
+title:"Freedom from Religious Instruction",
+explanation:"కొన్ని విద్యాసంస్థల్లో మతపరమైన బోధనకు సంబంధించిన నిబంధనలను వివరిస్తుంది.",
+points:["విద్యాసంస్థల్లో మత బోధనకు సంబంధించిన నియమాలు."]
+},
+
+"29":{
+title:"Protection of Interests of Minorities",
+explanation:"భాష, లిపి లేదా సంస్కృతిని పరిరక్షించుకునే హక్కును పౌరుల వర్గాలకు కల్పిస్తుంది.",
+points:["భాషా పరిరక్షణ.","సాంస్కృతిక పరిరక్షణ."]
+},
+
+"30":{
+title:"Right of Minorities to Establish Educational Institutions",
+explanation:"మతపరమైన మరియు భాషాపరమైన మైనారిటీలకు తమ విద్యాసంస్థలను స్థాపించి నిర్వహించే హక్కును కల్పిస్తుంది.",
+points:["Religious Minorities.","Linguistic Minorities."]
+},
+
+"32":{
+title:"Constitutional Remedies",
+explanation:"ప్రాథమిక హక్కుల అమలు కోసం సుప్రీంకోర్టును ఆశ్రయించే హక్కును కల్పిస్తుంది.",
+points:["డాక్టర్ బి.ఆర్. అంబేద్కర్ దీనిని రాజ్యాంగ హృదయం మరియు ఆత్మగా అభివర్ణించారు.","ఐదు రకాల రిట్లు."]
+},
+
+"40":{
+title:"Organisation of Village Panchayats",
+explanation:"గ్రామ పంచాయతీలను ఏర్పాటు చేసి వాటికి స్వపరిపాలన యూనిట్లుగా పనిచేయడానికి అవసరమైన అధికారాలు ఇవ్వాలని రాష్ట్రానికి సూచిస్తుంది.",
+points:["DPSP.","గ్రామ పంచాయతీలు."]
+},
+
+"44":{
+title:"Uniform Civil Code",
+explanation:"భారతదేశ భూభాగమంతటా పౌరులందరికీ ఉమ్మడి పౌరస్మృతిని సాధించడానికి రాష్ట్రం కృషి చేయాలని సూచిస్తుంది.",
+points:["DPSP.","Uniform Civil Code."]
+},
+
+"51A":{
+title:"Fundamental Duties",
+explanation:"భారత పౌరులు పాటించాల్సిన ప్రాథమిక విధులను పేర్కొంటుంది.",
+points:["42వ సవరణ ద్వారా చేర్చబడినవి.","ప్రస్తుతం 11 ప్రాథమిక విధులు."]
+},
+
+"72":{
+title:"Power of President to Grant Pardons",
+explanation:"కొన్ని సందర్భాల్లో క్షమాభిక్ష మరియు శిక్షల ఉపశమనానికి రాష్ట్రపతికి అధికారాలను కల్పిస్తుంది.",
+points:["Pardon.","Reprieve.","Respite.","Remission.","Commutation."]
+},
+
+"110":{
+title:"Definition of Money Bills",
+explanation:"ద్రవ్య బిల్లుకు సంబంధించిన అంశాలను నిర్వచిస్తుంది.",
+points:["Money Bill నిర్వచనం.","లోక్‌సభ స్పీకర్ నిర్ణయం ముఖ్యమైనది."]
+},
+
+"123":{
+title:"Power of President to Promulgate Ordinances",
+explanation:"పార్లమెంటు ఉభయ సభలు సమావేశంలో లేనప్పుడు రాజ్యాంగ నిబంధనలకు లోబడి రాష్ట్రపతి ఆర్డినెన్స్ జారీ చేయవచ్చు.",
+points:["Ordinance Power.","పార్లమెంటు సమావేశంలో లేని పరిస్థితి."]
+},
+
+"148":{
+title:"Comptroller and Auditor General",
+explanation:"భారత కంప్ట్రోలర్ అండ్ ఆడిటర్ జనరల్ పదవికి సంబంధించిన రాజ్యాంగ నిబంధనలను వివరిస్తుంది.",
+points:["CAG.","ప్రభుత్వ ఆర్థిక లెక్కల ఆడిట్."]
+},
+
+"280":{
+title:"Finance Commission",
+explanation:"రాష్ట్రపతి ఆర్థిక సంఘాన్ని ఏర్పాటు చేస్తారు. కేంద్రం మరియు రాష్ట్రాల మధ్య పన్నుల పంపిణీపై సిఫార్సులు చేస్తుంది.",
+points:["Article 280.","రాష్ట్రపతి ఆర్థిక సంఘాన్ని ఏర్పాటు చేస్తారు.","సాధారణంగా ప్రతి ఐదేళ్లకు ఒకసారి లేదా అంతకంటే ముందుగా."]
+},
+
+"300A":{
+title:"Right to Property",
+explanation:"చట్టబద్ధమైన అధికారం లేకుండా ఏ వ్యక్తినీ అతని ఆస్తి నుంచి దూరం చేయరాదు.",
+points:["44వ రాజ్యాంగ సవరణ.","ప్రాథమిక హక్కు కాదు.","రాజ్యాంగపరమైన హక్కు."]
+},
+
+"324":{
+title:"Election Commission",
+explanation:"ఎన్నికల పర్యవేక్షణ, దిశానిర్దేశం మరియు నియంత్రణ ఎన్నికల సంఘానికి ఉంటుంది.",
+points:["Election Commission of India.","పార్లమెంటు, రాష్ట్ర శాసనసభలు, రాష్ట్రపతి, ఉపరాష్ట్రపతి ఎన్నికలు."]
+},
+
+"352":{
+title:"National Emergency",
+explanation:"యుద్ధం, బాహ్య దాడి లేదా సాయుధ తిరుగుబాటు కారణంగా జాతీయ అత్యవసర పరిస్థితిని ప్రకటించవచ్చు.",
+points:["War.","External Aggression.","Armed Rebellion."]
+},
+
+"356":{
+title:"President's Rule",
+explanation:"రాష్ట్రంలో రాజ్యాంగ యంత్రాంగం విఫలమైనప్పుడు రాష్ట్రపతి పాలన విధించడానికి సంబంధించిన నిబంధన.",
+points:["Failure of Constitutional Machinery.","రాష్ట్రపతి పాలన."]
+},
+
+"360":{
+title:"Financial Emergency",
+explanation:"భారతదేశ ఆర్థిక స్థిరత్వం లేదా పరపతికి ముప్పు ఏర్పడినప్పుడు ఆర్థిక అత్యవసర పరిస్థితిని ప్రకటించవచ్చు.",
+points:["Financial Stability.","Financial Emergency."]
+},
+
+"368":{
+title:"Amendment of Constitution",
+explanation:"భారత రాజ్యాంగ సవరణ ప్రక్రియను వివరిస్తుంది.",
+points:["Constitution Amendment.","Special Majority.","కొన్ని సవరణలకు రాష్ట్రాల ఆమోదం కూడా అవసరం."]
+}
+
+};
+
+/* QUIZ */
+
+const quiz=[
+{
+q:"భారత రాజ్యాంగంలోని Article 14 దేనికి సంబంధించినది?",
+o:["సమానత్వపు హక్కు","స్వేచ్ఛా హక్కు","మత స్వేచ్ఛ","విద్యా హక్కు"],
+a:0,
+e:"Article 14 చట్టం ముందు సమానత్వం మరియు చట్టాల సమాన రక్షణను హామీ ఇస్తుంది.",
+x:[
+"సరైనది. Article 14 సమానత్వానికి సంబంధించినది.",
+"Article 19 స్వేచ్ఛలకు సంబంధించినది.",
+"Article 25 మత స్వేచ్ఛకు సంబంధించినది.",
+"Article 21A విద్యా హక్కుకు సంబంధించినది."
+]
+},
+{
+q:"ఆర్థిక సంఘం ఏర్పాటుకు సంబంధించిన Article ఏది?",
+o:["280","324","356","368"],
+a:0,
+e:"Article 280 ప్రకారం రాష్ట్రపతి ఆర్థిక సంఘాన్ని ఏర్పాటు చేస్తారు.",
+x:[
+"సరైనది. Article 280 Finance Commission.",
+"Article 324 ఎన్నికల సంఘానికి సంబంధించినది.",
+"Article 356 రాష్ట్రపతి పాలనకు సంబంధించినది.",
+"Article 368 రాజ్యాంగ సవరణకు సంబంధించినది."
+]
+},
+{
+q:"రాజ్యాంగ సవరణ ప్రక్రియ ఏ Article లో ఉంది?",
+o:["352","368","360","32"],
+a:1,
+e:"Article 368 రాజ్యాంగ సవరణ విధానాన్ని వివరిస్తుంది.",
+x:[
+"Article 352 జాతీయ అత్యవసర పరిస్థితి.",
+"సరైనది. Article 368 రాజ్యాంగ సవరణ.",
+"Article 360 ఆర్థిక అత్యవసర పరిస్థితి.",
+"Article 32 రాజ్యాంగ పరిహారాల హక్కు."
+]
+},
+{
+q:"జాతీయ అత్యవసర పరిస్థితికి సంబంధించిన Article ఏది?",
+o:["356","360","352","280"],
+a:2,
+e:"Article 352 జాతీయ అత్యవసర పరిస్థితికి సంబంధించినది.",
+x:[
+"Article 356 రాష్ట్రపతి పాలన.",
+"Article 360 ఆర్థిక అత్యవసర పరిస్థితి.",
+"సరైనది. Article 352 జాతీయ అత్యవసర పరిస్థితి.",
+"Article 280 ఆర్థిక సంఘం."
+]
+},
+{
+q:"అంటరానితనాన్ని రద్దు చేసిన Article ఏది?",
+o:["14","15","17","19"],
+a:2,
+e:"Article 17 అంటరానితనాన్ని రద్దు చేస్తుంది.",
+x:[
+"Article 14 సమానత్వం.",
+"Article 15 వివక్ష నిషేధం.",
+"సరైనది. Article 17 అంటరానితనం రద్దు.",
+"Article 19 స్వేచ్ఛలకు సంబంధించినది."
+]
+},
+{
+q:"ప్రాథమిక హక్కుల అమలు కోసం సుప్రీంకోర్టును ఆశ్రయించే హక్కు ఏది?",
+o:["Article 21","Article 32","Article 44","Article 280"],
+a:1,
+e:"Article 32 రాజ్యాంగ పరిహారాల హక్కును కల్పిస్తుంది.",
+x:[
+"Article 21 జీవించే హక్కు.",
+"సరైనది. Article 32 Constitutional Remedies.",
+"Article 44 Uniform Civil Code.",
+"Article 280 Finance Commission."
+]
+},
+{
+q:"ప్రాథమిక విధులు ఏ Article లో ఉన్నాయి?",
+o:["Article 51A","Article 50","Article 32","Article 40"],
+a:0,
+e:"Article 51A ప్రాథమిక విధులకు సంబంధించినది.",
+x:[
+"సరైనది. Article 51A Fundamental Duties.",
+"Article 50 న్యాయవ్యవస్థను కార్యనిర్వాహక వ్యవస్థ నుంచి వేరు చేయడం.",
+"Article 32 రాజ్యాంగ పరిహారాలు.",
+"Article 40 గ్రామ పంచాయతీలు."
+]
+},
+{
+q:"ఆస్తి హక్కు ప్రస్తుతం ఏ రకమైన హక్కు?",
+o:["ప్రాథమిక హక్కు","రాజ్యాంగపరమైన హక్కు","సహజ హక్కు మాత్రమే","మత హక్కు"],
+a:1,
+e:"Article 300A ప్రకారం ఆస్తి హక్కు రాజ్యాంగపరమైన హక్కు. ఇది ప్రస్తుతం ప్రాథమిక హక్కు కాదు.",
+x:[
+"ఇది ప్రస్తుతం ప్రాథమిక హక్కు కాదు.",
+"సరైనది. Article 300A కింద రాజ్యాంగపరమైన హక్కు.",
+"ఇది కేవలం సహజ హక్కు మాత్రమే కాదు.",
+"ఇది మత హక్కు కాదు."
+]
+}
+];
+
+/* STORAGE */
+
+let current=0;
+let answered=false;
+let attempted=Number(localStorage.getItem("acaAttempted")||0);
+let correct=Number(localStorage.getItem("acaCorrect")||0);
+
+let bookmarks=[];
+try{
+ bookmarks=JSON.parse(localStorage.getItem("acaBookmarks")||"[]");
+ if(!Array.isArray(bookmarks))bookmarks=[];
+}catch(e){bookmarks=[];}
+
+let quizStarted=false;
+
+/* NAVIGATION */
+
+function page(id){
+
+ document.querySelectorAll("main section")
+ .forEach(s=>s.classList.add("hidden"));
+
+ document.getElementById(id).classList.remove("hidden");
+
+ if(id==="articles")renderArticles();
+ if(id==="parts")renderParts();
+ if(id==="bookmarks")renderBookmarks();
+ if(id==="progress")renderProgress();
+
+ if(id==="quiz"&&!quizStarted)startQuiz();
+
+ window.scrollTo(0,0);
+}
+
+/* ARTICLE FUNCTIONS */
+
+function articleData(n){
+ return known[n]||{
+ title:"వివరణ ఇంకా జోడించలేదు",
+ explanation:"ఈ Article కు సంబంధించిన ధృవీకరించిన పూర్తి తెలుగు వివరణ ఇంకా అందుబాటులో లేదు. అధికారిక రాజ్యాంగ పాఠ్యాన్ని పరిశీలించి వివరణ జోడించాలి.",
+ points:["Article సంఖ్య: "+n,"అధికారిక పాఠ్యాన్ని ధృవీకరించాలి."]
+ };
+}
+
+function findPart(n){
+
+ if(n==="51A")return parts[4];
+
+ if(n.startsWith("243"))return parts[9];
+
+ if(n.startsWith("300A"))return parts[14];
+
+ if(n.startsWith("323A")||n.startsWith("323B"))
+ return parts[17];
+
+ const number=parseInt(n);
+
+ if(number<=4)return parts[0];
+ if(number<=11)return parts[1];
+ if(number<=35)return parts[2];
+ if(number<=51)return parts[3];
+ if(number<=151)return parts[5];
+ if(number<=237)return parts[6];
+ if(number===238)return parts[7];
+ if(number<=242)return parts[8];
+ if(number<=244)return parts[12];
+ if(number<=263)return parts[13];
+ if(number<=300)return parts[14];
+ if(number<=307)return parts[15];
+ if(number<=323)return parts[16];
+ if(number<=329)return parts[18];
+ if(number<=342)return parts[19];
+ if(number<=351)return parts[20];
+ if(number<=360)return parts[21];
+ if(number<=367)return parts[22];
+ if(number===368)return parts[23];
+ if(number<=392)return parts[24];
+
+ return parts[25];
+}
+
+function renderArticles(){
+
+ const q=document.getElementById("search")
+ .value.toLowerCase().trim();
+
+ const results=Object.keys(known).filter(n=>{
+
+ const d=articleData(n);
+ const p=findPart(n);
+
+ const label=(
+ "article "+n+" "+d.title+" "+p[0]+" "+p[1]
+ ).toLowerCase();
+
+ return label.includes(q);
+
+ });
+
+ let html="";
+
+ results.forEach(n=>{
+
+ const d=articleData(n);
+ const p=findPart(n);
+
+ html+=`
+ <div class="card">
+ <b>Article ${n} – ${d.title}</b>
+ <p class="small">${p[0]} | ${p[1]}</p>
+ <button onclick="openArticle('${n}')">Read Article</button>
+ </div>`;
+
+ });
+
+ document.getElementById("articleList").innerHTML=
+ html||'<div class="empty">ఫలితాలు లభించలేదు.</div>';
+}
+
+function openArticle(n){
+
+ const d=articleData(n);
+ const p=findPart(n);
+
+ page("detail");
+
+ document.getElementById("articleTitle").innerText=
+ "Article "+n+" – "+d.title;
+
+ document.getElementById("articlePart").innerText=
+ p[0]+" | "+p[1];
+
+ document.getElementById("articleExplanation").innerText=
+ d.explanation;
+
+ document.getElementById("articlePoints").innerHTML=
+ d.points.map(x=>"<li>"+x+"</li>").join("");
+
+ document.getElementById("saveButton").innerText=
+ bookmarks.includes(n)?"★ Saved":"☆ Bookmark";
+}
+
+function toggleBookmark(){
+
+ const title=document.getElementById("articleTitle").innerText;
+ const match=title.match(/^Article ([0-9]+[A-Z]?)/i);
+
+ if(!match)return;
+
+ const n=match[1];
+
+ bookmarks=bookmarks.includes(n)
+ ?bookmarks.filter(x=>x!==n)
+ :[...bookmarks,n];
+
+ saveAll();
+
+ document.getElementById("saveButton").innerText=
+ bookmarks.includes(n)?"★ Saved":"☆ Bookmark";
+}
+
+function renderBookmarks(){
+
+ document.getElementById("bookmarkList").innerHTML=
+ bookmarks.map(n=>`
+ <div class="card">
+ <b>Article ${n} – ${articleData(n).title}</b><br><br>
+ <button onclick="openArticle('${n}')">Open</button>
+ <button class="danger" onclick="removeBookmark('${n}')">Remove</button>
+ </div>
+ `).join("")||
+ '<div class="empty">ఇంకా Bookmarks లేవు.</div>';
+}
+
+function removeBookmark(n){
+
+ bookmarks=bookmarks.filter(x=>x!==n);
+ saveAll();
+ renderBookmarks();
+}
+
+/* PART FUNCTIONS */
+
+function renderParts(){
+
+ document.getElementById("partList").innerHTML=
+ parts.map((p,i)=>`
+ <div class="card">
+ <b>${p[0]} – ${p[1]}</b>
+ <p>Articles ${p[2]}</p>
+ <button onclick="explorePart(${i})">Explore Part</button>
+ </div>
+ `).join("");
+}
+
+function explorePart(i){
+
+ const p=parts[i];
+ page("articles");
+
+ document.getElementById("search").value=p[0];
+ renderArticles();
+}
+
+/* QUIZ */
+
+function startQuiz(){
+
+ current=0;
+ quizStarted=true;
+ loadQuestion();
+}
+
+function loadQuestion(){
+
+ answered=false;
+
+ const q=quiz[current];
+
+ document.getElementById("quizNumber").innerText=
+ "Question "+(current+1)+" / "+quiz.length;
+
+ document.getElementById("question").innerText=q.q;
+
+ document.getElementById("feedback").innerHTML="";
+
+ document.getElementById("nextButton").disabled=true;
+
+ document.getElementById("nextButton").innerText=
+ current===quiz.length-1?"Finish Quiz":"Next Question";
+
+ document.getElementById("options").innerHTML=
+ q.o.map((x,i)=>`
+ <button class="option" onclick="checkAnswer(${i})">
+ ${String.fromCharCode(65+i)}. ${x}
+ </button>
+ `).join("");
+}
+
+function checkAnswer(i){
+
+ if(answered)return;
+
+ answered=true;
+ attempted++;
+
+ const q=quiz[current];
+
+ if(i===q.a)correct++;
+
+ document.querySelectorAll(".option").forEach((b,j)=>{
+
+ b.disabled=true;
+
+ if(j===q.a)b.classList.add("correct");
+ else if(j===i)b.classList.add("wrong");
+
+ });
+
+ let feedback=i===q.a
+ ?'<div class="answer-box"><b>సరైన సమాధానం!</b>'
+ :'<div class="answer-box"><b>తప్పు సమాధానం.</b>';
+
+ feedback+=`<p>సరైన సమాధానం: ${q.o[q.a]}</p>`;
+ feedback+=`<p>${q.e}</p></div>`;
+ feedback+="<h3>ప్రతి Option వివరణ</h3>";
+
+ q.o.forEach((x,j)=>{
+
+ feedback+=`
+ <p><b>${String.fromCharCode(65+j)}. ${x}</b><br>
+ ${q.x[j]}</p>`;
+
+ });
+
+ document.getElementById("feedback").innerHTML=feedback;
+
+ document.getElementById("nextButton").disabled=false;
+
+ saveAll();
+}
+
+function nextQuestion(){
+
+ if(!answered)return;
+
+ if(current===quiz.length-1){
+
+ quizStarted=false;
+ page("progress");
+ return;
+
+ }
+
+ current++;
+ loadQuestion();
+
+ window.scrollTo(0,0);
+}
+
+/* PROGRESS */
+
+function saveAll(){
+
+ localStorage.setItem("acaAttempted",attempted);
+ localStorage.setItem("acaCorrect",correct);
+ localStorage.setItem("acaBookmarks",JSON.stringify(bookmarks));
+}
+
+function renderProgress(){
+
+ document.getElementById("totalAttempted").innerText=attempted;
+ document.getElementById("totalCorrect").innerText=correct;
+
+ const accuracy=attempted
+ ?Math.round(correct/attempted*100):0;
+
+ document.getElementById("accuracy").innerText=accuracy+"%";
+
+ document.getElementById("progressText").innerText=
+ attempted
+ ?"మీరు "+attempted+" ప్రశ్నలు ప్రయత్నించారు. "+correct+
+ " సరైన సమాధానాలు సాధించారు."
+ :"ఇంకా పరీక్షలు రాయలేదు.";
+
+ document.getElementById("scoreHome").innerText=correct;
+}
+
+function resetProgress(){
+
+ if(confirm("మీ Progress పూర్తిగా తొలగించాలా?")){
+
+ attempted=0;
+ correct=0;
+
+ saveAll();
+ renderProgress();
+ }
+}
+
+/* HOME SEARCH */
+
+function homeFind(){
+
+ const q=document.getElementById("homeSearch").value.trim();
+
+ if(!q)return;
+
+ page("articles");
+
+ document.getElementById("search").value=q;
+ renderArticles();
+}
+
+/* INITIALIZATION */
+
+function init(){
+
+ document.getElementById("homeParts").innerHTML=
+ parts.slice(0,8).map(p=>`
+ <div class="card">
+ <b>${p[0]} – ${p[1]}</b><br>
+ <span class="small">Articles ${p[2]}</span>
+ </div>
+ `).join("");
+
+ renderProgress();
+}
+
+init();
+
+</script>
+
+</body>
+</html>
